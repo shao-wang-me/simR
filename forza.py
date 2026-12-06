@@ -381,14 +381,36 @@ HTML = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 *{box-sizing:border-box}body{margin:0;padding:18px;background:#101418;color:#e6edf3;font:16px -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;margin:auto}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}header,footer,.label{color:#9aa9b8;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}header,footer{padding:12px 0}.panel{background:#192027;border:1px solid #303b45;border-radius:12px;padding:18px}.hero{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:20px}.speed{font-size:clamp(64px,11vw,128px);font-weight:700;line-height:1}.gear{font-size:80px;font-weight:650}.metric{font-size:28px;margin:4px 0 12px}.unit{font-size:14px;color:#9aa9b8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.track{height:13px;background:#303b45;border-radius:3px;overflow:hidden;margin:7px 0 15px}.fill{height:100%;width:0;background:#58ce92}.rpm{height:24px;position:relative}.rpm:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(5% - 2px),#192027 calc(5% - 2px),#192027 5%);pointer-events:none}.steering{height:5px;background:#43505d;position:relative;margin:20px 8px}.steering:before{content:'';position:absolute;left:50%;height:15px;top:-5px;border-left:1px solid #aaa}#steerDot{position:absolute;left:50%;top:-5px;width:15px;height:15px;border-radius:50%;background:#68b8ee;transform:translateX(-50%)}canvas{display:block;width:100%;max-width:200px;margin:0 auto}.tyres{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.tyre{background:#101418;border-radius:8px;padding:12px}.temp{font-size:25px;margin:6px 0}.small{font-size:12px;color:#9aa9b8}@media(max-width:650px){.grid{grid-template-columns:1fr}.tyres{grid-template-columns:1fr 1fr}.gear{font-size:50px}.hero{gap:8px}.metric{font-size:20px}}
 
 /* Full viewport workspace; compact screens use tabs rather than page scrolling. */
-html,body{height:100%;overflow:hidden}body{padding:8px;font-size:clamp(11px,1.1vw,15px)}main{max-width:none;height:100%;height:calc(100dvh - 16px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}header,footer{padding:3px 0;letter-spacing:.6px}header{flex-wrap:wrap}button,select{background:#26323d;color:#e6edf3;border:1px solid #43505d;border-radius:5px;padding:5px 8px;font:inherit}button{cursor:pointer}button[aria-pressed=true]{background:#38566b;border-color:#68b8ee}.workspace{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2.2fr) minmax(190px,1fr);gap:8px;min-height:0}.stack{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}.panel{padding:10px;border-radius:8px;min-width:0;min-height:0;overflow:auto;margin:0!important}.hero{gap:8px;grid-template-columns:1.4fr .7fr 1fr}.speed{font-size:clamp(30px,4.5vw,80px)}.gear{font-size:clamp(26px,3.2vw,60px)}.metric{font-size:clamp(14px,1.5vw,24px);margin:2px 0 5px}.unit,.small,.label{font-size:clamp(10px,.85vw,12px);letter-spacing:0}.track{height:8px;margin:4px 0 8px}.rpm{height:14px}.steering{margin:12px 8px}.tyres{gap:5px;margin-top:5px}.tyre{padding:6px}.temp{font-size:clamp(14px,1.6vw,23px);margin:3px 0}.routePanel{flex:1;display:flex;flex-direction:column;overflow:hidden;gap:5px}.routePanel .line{flex-wrap:wrap;gap:4px}.routeSlot{flex:1;min-height:0;position:relative}.elevSlot{height:clamp(45px,13vh,125px);position:relative;flex:none}.routeSlot canvas,.elevSlot canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none}.gPanel{flex:1;display:flex;flex-direction:column;overflow:hidden}.gSlot{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gSlot canvas{width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;aspect-ratio:1}.coachPanel{flex:1}.historyPanel{flex:1}.nav{display:flex;gap:4px;flex-wrap:wrap}.workspace[data-view=history] .left,.workspace[data-view=history] .right,.workspace[data-view=learning] .left,.workspace[data-view=learning] .right{display:none}.workspace[data-view=history],.workspace[data-view=learning]{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.workspace[data-view=history] .historyPanel,.workspace[data-view=learning] .learningPanel{display:block}.historyPanel,.learningPanel{display:none}.workspace[data-view=learning] .learningPanel{overflow:auto}.workspace[data-view=history] .centre,.workspace[data-view=learning] .centre{grid-column:2;grid-row:1}.workspace[data-view=history] .historyPanel,.workspace[data-view=learning] .learningPanel{grid-column:1;grid-row:1}.compactNav{display:none}pre{font:inherit;overflow-wrap:anywhere}footer{white-space:nowrap;overflow:hidden}footer span{overflow:hidden;text-overflow:ellipsis}
+html,body{height:100%;overflow:hidden}body{padding:8px;font-size:clamp(11px,1.1vw,15px)}main{max-width:none;height:100%;height:calc(100dvh - 16px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}header,footer{padding:3px 0;letter-spacing:.6px}header{flex-wrap:wrap}button,select{background:#26323d;color:#e6edf3;border:1px solid #43505d;border-radius:5px;padding:5px 8px;font:inherit}button{cursor:pointer}button[aria-pressed=true]{background:#38566b;border-color:#68b8ee}.workspace{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2.2fr) minmax(190px,1fr);gap:8px;min-height:0}.stack{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}.panel{padding:10px;border-radius:8px;min-width:0;min-height:0;overflow:auto;margin:0!important}.hero{gap:8px;grid-template-columns:1.4fr .7fr 1fr}.speed{font-size:clamp(30px,4.5vw,80px)}.gear{font-size:clamp(26px,3.2vw,60px)}.metric{font-size:clamp(14px,1.5vw,24px);margin:2px 0 5px}.unit,.small,.label{font-size:clamp(10px,.85vw,12px);letter-spacing:0}.track{height:8px;margin:4px 0 8px}.rpm{height:14px}.steering{margin:12px 8px}.tyres{gap:5px;margin-top:5px}.tyre{padding:6px}.temp{font-size:clamp(14px,1.6vw,23px);margin:3px 0}.routePanel{flex:1;display:flex;flex-direction:column;overflow:hidden;gap:5px}.routePanel .line{flex-wrap:wrap;gap:4px}.routeSlot{flex:1;min-height:0;position:relative}.elevSlot{height:clamp(45px,13vh,125px);position:relative;flex:none}.routeSlot canvas,.elevSlot canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none}.gPanel{flex:1;display:flex;flex-direction:column;overflow:hidden}.gSlot{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gSlot canvas{width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;aspect-ratio:1}.coachPanel{flex:1}.historyPanel{flex:1}.nav{display:flex;gap:4px;flex-wrap:wrap}.workspace[data-view=history] .left,.workspace[data-view=history] .right,.workspace[data-view=world] .left,.workspace[data-view=world] .right{display:none}.workspace[data-view=history],.workspace[data-view=world]{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.workspace[data-view=history] .historyPanel,.workspace[data-view=world] .worldPanel{display:block}.historyPanel,.worldPanel{display:none}.workspace[data-view=world] .worldPanel{overflow:auto}.workspace[data-view=history] .centre,.workspace[data-view=world] .centre{grid-column:2;grid-row:1}.workspace[data-view=history] .historyPanel,.workspace[data-view=world] .worldPanel{grid-column:1;grid-row:1}.compactNav{display:none}pre{font:inherit;overflow-wrap:anywhere}footer{white-space:nowrap;overflow:hidden}footer span{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1050px),(max-height:650px){.compactNav{display:inline-block}.workspace[data-view=drive],.workspace[data-view=controls],.workspace[data-view=coach]{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.workspace[data-view=drive] .right,.workspace[data-view=controls] .right,.workspace[data-view=coach] .left{display:none}.workspace[data-view=coach] .right{grid-column:1;grid-row:1}.workspace[data-view=coach] .centre{grid-column:2;grid-row:1}.stack{gap:5px}.panel{padding:7px}.track{margin:3px 0 5px}.gPanel{min-height:75px}}
-@media(max-width:650px){.workspace[data-view]{grid-template-columns:minmax(0,1fr)}.workspace[data-view=drive] .left,.workspace[data-view=drive] .right,.workspace[data-view=controls] .centre,.workspace[data-view=coach] .centre,.workspace[data-view=history] .centre,.workspace[data-view=learning] .centre{display:none}.workspace[data-view=coach] .right{grid-column:1}.workspace[data-view=drive] .centre{grid-column:1}.speed{font-size:52px}.gear{font-size:40px}.metric{font-size:22px}.label,.small{font-size:12px}.panel{padding:10px}}
-</style></head><body><main><header><span>FORZA / TELEMETRY</span><nav class="nav"><button data-view="drive" aria-pressed="true">Drive</button><button class="compactNav" data-view="controls">Controls</button><button class="compactNav" data-view="coach">Coach</button><button data-view="history">History</button><button data-view="learning">Learning</button><select id="game">{{GAME_OPTIONS}}</select><label>FH5 map <select id="fh5Map">{{FH5_MAP_OPTIONS}}</select></label><label>FH4 map <select id="fh4Map">{{FH4_MAP_OPTIONS}}</select></label><button id="record" type="button">Record</button><button id="fullscreen">Full screen</button></nav><span id="status">WAITING</span></header><div class="workspace" data-view="drive"><div class="stack left"><section class="panel"><div class="hero"><div><div class="label">Speed</div><div class="speed" id="speed">--</div><span class="unit">km/h</span></div><div><div class="label">Gear</div><div class="gear" id="gear">--</div></div><div><div class="label">Power</div><div class="metric"><span id="power">--</span> <span class="unit">kW</span></div><div class="label">Torque</div><div class="metric"><span id="torque">--</span> <span class="unit">Nm</span></div></div></div><div class="line"><span class="label">Engine RPM</span><span id="rpm">--</span></div><div class="track rpm"><div class="fill" id="rpmBar"></div></div></section><section class="panel"><div class="label">Driver input</div><br><div id="inputs"></div><div class="line"><span>Steering</span><span id="steering">--</span></div><div class="steering"><div id="steerDot"></div></div></section><section class="panel" style="margin-top:14px"><div class="label">Tyres & suspension</div><div class="tyres" id="tyres"></div></section></div><div class="stack centre"><section class="panel routePanel" style="margin-top:14px"><div class="line"><span class="label">Driving route</span><div><button id="modeRoute">2D / 3D</button> <button id="world">World map</button> <button id="fitRoute">Fit</button> <button id="resetRoute">Reset</button></div></div><div id="coachBanner" style="padding:8px;background:#26323d;border-radius:6px;font-weight:600">Waiting for telemetry</div><div class="routeSlot"><canvas id="route" width="1000" height="420" style="max-width:none;width:100%;height:auto;touch-action:none"></canvas></div><div class="line"><span id="trip">Trip: 0.00 km</span><span class="small">Blue: slow · Red: fast</span></div><div class="small" id="routeHint">Drag to rotate in 3D · Scroll to zoom</div><div class="line" style="margin-top:16px"><span class="label">Elevation profile</span><span id="elevStats" class="small">--</span></div><div class="elevSlot"><canvas id="elevation" width="1000" height="150" style="max-width:none;width:100%;height:auto"></canvas></div></section></div><div class="stack right"><section class="panel coachPanel" style="margin-bottom:14px"><div class="label">Driving status</div><div id="coachStatus" style="margin:10px 0">Waiting</div><div id="coachDetail" class="small"></div><div id="learnDetail" class="small"></div></section><section class="panel gPanel"><div class="label">G-force</div><div class="gSlot"><canvas id="gforce" width="300" height="300"></canvas></div><div class="line"><span id="lateral">--</span><span id="longitudinal">--</span></div></section></div><section class="panel historyPanel" style="margin-bottom:14px"><div class="label">Session recordings</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><select id="sessions" style="max-width:100%"></select><button id="refreshSessions">Refresh</button><button id="loadSession">Load</button><button id="liveMode">Live</button><button id="exportSession">CSV</button><button id="tagSession">Edit labels</button><button id="deleteSession">Delete recording</button></div><dialog id="sessionLabels"><form id="labelForm">
+@media(max-width:650px){.workspace[data-view]{grid-template-columns:minmax(0,1fr)}.workspace[data-view=drive] .left,.workspace[data-view=drive] .right,.workspace[data-view=controls] .centre,.workspace[data-view=coach] .centre,.workspace[data-view=history] .centre{display:none}.workspace[data-view=coach] .right{grid-column:1}.workspace[data-view=drive] .centre{grid-column:1}.speed{font-size:52px}.gear{font-size:40px}.metric{font-size:22px}.label,.small{font-size:12px}.panel{padding:10px}}
+.workspace[data-view=world] :is(#coachBanner,#resetRoute,.driveRouteDetail,.elevSlot){display:none}
+@media(max-width:650px){
+ .workspace[data-view=world]{grid-template-rows:auto minmax(0,1fr)}
+ .workspace[data-view=world] .centre{grid-column:1;grid-row:2}
+}
+
+.header-controls,.header-tools,.header-selection,.header-actions,.nav,.view-tabs{display:flex;align-items:center;flex-wrap:wrap}
+.header-controls{gap:12px}
+.header-tools{gap:6px;border-left:1px solid #43505d;padding-left:12px}
+.header-selection,.header-actions{gap:6px}
+.header-actions{border-left:1px solid #43505d;padding-left:8px}
+.view-tabs{gap:3px;padding:3px;background:#101418;border:1px solid #303b45;border-radius:8px}
+.view-tabs button{background:transparent;border-color:transparent}
+.view-tabs button[aria-pressed=true]{background:#38566b;border-color:#68b8ee}
+@media(max-width:650px){
+ .header-controls,.header-tools{width:100%}
+ .header-controls{gap:8px}
+ .header-tools{border-left:0;border-top:1px solid #43505d;padding:8px 0 0}
+}
+</style></head><body><main><header><span>FORZA / TELEMETRY</span><div class="header-controls">
+<nav class="nav" aria-label="Views"><div class="view-tabs"><button data-view="drive" aria-pressed="true">Drive</button><button data-view="history">History</button><button data-view="world">World</button></div><button class="compactNav" data-view="controls">Controls</button><button class="compactNav" data-view="coach">Coach</button></nav>
+<div class="header-tools"><div class="header-selection"><select id="game" aria-label="Game">{{GAME_OPTIONS}}</select><label>Map <select id="mapSelect">{{MAP_OPTIONS}}</select></label></div><div class="header-actions"><button id="record" type="button">Record</button><button id="fullscreen">Full screen</button></div></div>
+</div><span id="status">WAITING</span></header><div class="workspace" data-view="drive"><div class="stack left"><section class="panel"><div class="hero"><div><div class="label">Speed</div><div class="speed" id="speed">--</div><span class="unit">km/h</span></div><div><div class="label">Gear</div><div class="gear" id="gear">--</div></div><div><div class="label">Power</div><div class="metric"><span id="power">--</span> <span class="unit">kW</span></div><div class="label">Torque</div><div class="metric"><span id="torque">--</span> <span class="unit">Nm</span></div></div></div><div class="line"><span class="label">Engine RPM</span><span id="rpm">--</span></div><div class="track rpm"><div class="fill" id="rpmBar"></div></div></section><section class="panel"><div class="label">Driver input</div><br><div id="inputs"></div><div class="line"><span>Steering</span><span id="steering">--</span></div><div class="steering"><div id="steerDot"></div></div></section><section class="panel" style="margin-top:14px"><div class="label">Tyres & suspension</div><div class="tyres" id="tyres"></div></section></div><div class="stack centre"><section class="panel routePanel" style="margin-top:14px"><div class="line"><span class="label" id="routeTitle">Driving route</span><div><button id="modeRoute">2D / 3D</button> <button id="fitRoute">Fit</button> <button id="resetRoute">Reset</button></div></div><div id="coachBanner" style="padding:8px;background:#26323d;border-radius:6px;font-weight:600">Waiting for telemetry</div><div class="routeSlot"><canvas id="route" width="1000" height="420" style="max-width:none;width:100%;height:auto;touch-action:none"></canvas></div><div class="line driveRouteDetail"><span id="trip">Trip: 0.00 km</span><span class="small">Blue: slow · Red: fast</span></div><div class="small" id="routeHint">Drag to rotate in 3D · Scroll to zoom</div><div class="line driveRouteDetail" style="margin-top:16px"><span class="label">Elevation profile</span><span id="elevStats" class="small">--</span></div><div class="elevSlot"><canvas id="elevation" width="1000" height="150" style="max-width:none;width:100%;height:auto"></canvas></div></section></div><div class="stack right"><section class="panel coachPanel" style="margin-bottom:14px"><div class="label">Driving status</div><div id="coachStatus" style="margin:10px 0">Waiting</div><div id="coachDetail" class="small"></div><div id="learnDetail" class="small"></div></section><section class="panel gPanel"><div class="label">G-force</div><div class="gSlot"><canvas id="gforce" width="300" height="300"></canvas></div><div class="line"><span id="lateral">--</span><span id="longitudinal">--</span></div></section></div><section class="panel historyPanel" style="margin-bottom:14px"><div class="label">Session recordings</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><select id="sessions" style="max-width:100%"></select><button id="refreshSessions">Refresh</button><button id="loadSession">Load</button><button id="liveMode">Live</button><button id="exportSession">CSV</button><button id="tagSession">Edit labels</button><button id="deleteSession">Delete recording</button></div><dialog id="sessionLabels"><form id="labelForm">
 <label>Map <select id="sessionMap"></select></label>
 <label>Event <input id="sessionEvent" list="eventNames" maxlength="150"></label><datalist id="eventNames"></datalist>
 <button type="submit">Save</button><button type="button" id="cancelLabels">Cancel</button>
-<div id="labelError" role="status"></div></form></dialog><div id="sessionStats" class="small">Select a recording to replay</div><div id="playControls" hidden style="margin-top:12px"><button id="play">Play</button> <select id="playSpeed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select> × <span id="playTime"></span><input id="seek" type="range" min="0" max="1000" value="0" style="width:100%"></div></section><section class="panel learningPanel"><div class="label">Learning summary</div><button id="learnRefresh">Refresh</button><pre id="learnSummary" style="white-space:pre-wrap"></pre></section></div><footer><span id="source">Waiting for Xbox</span><span>{{UDP_LISTENERS}}</span><span id="rate">0 updates/s</span></footer></main>
+<div id="labelError" role="status"></div></form></dialog><div id="sessionStats" class="small">Select a recording to replay</div><div id="playControls" hidden style="margin-top:12px"><button id="play">Play</button> <select id="playSpeed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select> × <span id="playTime"></span><input id="seek" type="range" min="0" max="1000" value="0" style="width:100%"></div></section><section class="panel worldPanel"><div class="label">Map coverage</div><p id="worldStats" role="status">Loading map…</p></section></div><footer><span id="source">Waiting for Xbox</span><span>{{UDP_LISTENERS}}</span><span id="rate">0 updates/s</span></footer></main>
 <script>
 const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const inputs=['throttle','brake','clutch','handbrake'];
@@ -402,13 +424,38 @@ const stream=new EventSource('/stream');
 const recordStates=JSON.parse('{{RECORD_STATES}}');
 let sessionLabels=[];
 function renderRecord(){ $('record').textContent=recordStates[game()]?'Stop recording':'Record'; }
-let world=false, worldFaces=[], worldNodes=[]; const game=()=>$('game').value; const api=(p)=>p+(p.includes('?')?'&':'?')+'game='+game();
-async function loadWorld(){const g=game();try{const a=await (await fetch(api('/map'))).json();if(g!==game())return;worldFaces=a.faces;worldNodes=a.nodes.map(p=>({x:p[0],y:p[1],z:p[2]}));routeDirty=true}catch(e){$('routeHint').textContent=String(e)}}
-$('world').onclick=()=>{world=!world;$('world').textContent=world?'Current route':'World map';loadWorld();routeDirty=true};
-$('game').onchange=()=>{renderRecord();pause();replay=false;frames=[];clearRoute();worldFaces=[];worldNodes=[];$('playControls').hidden=true;refreshSessions();loadWorld()};
-setInterval(()=>{if(world)loadWorld()},10000);
+const workspace=document.querySelector('.workspace');
+const isWorldView=()=>workspace.dataset.view==='world';
+let worldFaces=[], worldNodes=[];
+const game=()=>$('game').value;
+const api=(p)=>p+(p.includes('?')?'&':'?')+'game='+game();
+async function loadWorld(){
+ const g=game(), stats=$('worldStats');
+ if(!selectedMaps[g]){
+  stats.textContent='Choose a map to see its coverage.';
+  return;
+ }
+ try{
+  const response=await fetch(api('/map'));
+  if(!response.ok)throw Error('Could not load the world map.');
+  const data=await response.json();
+  if(g!==game() || !isWorldView())return;
+  worldFaces=data.faces;
+  worldNodes=data.nodes.map(([x,y,z])=>({x,y,z}));
+  stats.textContent=`${worldNodes.length} sampled cells · ${worldFaces.length} faces`;
+  routeDirty=true;
+ }catch(error){
+  if(g===game() && isWorldView())stats.textContent=error.message;
+ }
+}
+$('game').onchange=()=>{
+ renderMapOptions();renderRecord();pause();replay=false;frames=[];clearRoute();
+ worldFaces=[];worldNodes=[];$('playControls').hidden=true;refreshSessions();
+ if(isWorldView()){$('worldStats').textContent='Loading map…';loadWorld()}
+};
+setInterval(()=>{if(isWorldView())loadWorld()},10000);
 let path=[], lastPoint=null, tripBase=null, routeDirty=true;
-let mode3D=true,yaw=.65,pitch=.65,zoom=1,drag=null;
+let mode3D=true, driveMode3D=true,yaw=.65,pitch=.65,zoom=1,drag=null;
 const routeCanvas=$('route');
 $('modeRoute').onclick=()=>{mode3D=!mode3D;zoom=1;routeDirty=true};
 $('fitRoute').onclick=()=>{zoom=1;yaw=.65;pitch=.65;routeDirty=true};
@@ -419,7 +466,8 @@ routeCanvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math
 function drawRoute(){
  const cv=routeCanvas,c=cv.getContext('2d'),w=cv.width,h=cv.height;c.clearRect(0,0,w,h);
  $('modeRoute').textContent=mode3D?'Switch to 2D':'Switch to 3D';
- const extent=world?worldNodes.concat(path):path; if(!extent.length){drawElevation();return}
+ const world=isWorldView(), extent=world?worldNodes:path;
+ if(!extent.length){if(!world)drawElevation();return}
  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minZ=Infinity,maxZ=-Infinity;
  for(const p of extent){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);minZ=Math.min(minZ,p.z);maxZ=Math.max(maxZ,p.z)}
  const cx=(minX+maxX)/2,cy=(minY+maxY)/2,cz=(minZ+maxZ)/2;
@@ -428,7 +476,7 @@ function drawRoute(){
  for(const [x,y] of projected){loX=Math.min(loX,x);hiX=Math.max(hiX,x);loY=Math.min(loY,y);hiY=Math.max(hiY,y)}
  const scale=zoom*Math.min((w-48)/Math.max(30,hiX-loX),(h-48)/Math.max(30,hiY-loY));
  const screen=([x,y])=>[w/2+(x-(loX+hiX)/2)*scale,h/2+(y-(loY+hiY)/2)*scale];
- const pts=path.map(p=>screen(project(p)));c.lineWidth=3;c.lineCap='round';
+ c.lineWidth=3;c.lineCap='round';
  if(mode3D){c.strokeStyle='#43505d';c.lineWidth=1;for(let i=0;i<=5;i++){const x=minX+(maxX-minX)*i/5,z=minZ+(maxZ-minZ)*i/5;for(const pair of [[{x,y:minY,z:minZ},{x,y:minY,z:maxZ}],[{x:minX,y:minY,z},{x:maxX,y:minY,z}]]){c.beginPath();c.moveTo(...screen(project(pair[0])));c.lineTo(...screen(project(pair[1])));c.stroke()}}}
  if(world){
   const vertices=worldNodes.map(p=>screen(project(p)));
@@ -439,7 +487,9 @@ function drawRoute(){
   }
   c.fillStyle='#7eb6c9';
   for(const [x,y] of vertices)c.fillRect(x-1,y-1,2,2);
+  return;
  }
+ const pts=path.map(p=>screen(project(p)));
 
  c.lineWidth=3;for(let i=1;i<path.length;i++){if(path[i].gap)continue;c.strokeStyle=`hsl(${220*(1-clamp(path[i].speed/160,0,1))},85%,60%)`;c.beginPath();c.moveTo(...pts[i-1]);c.lineTo(...pts[i]);c.stroke()}
  if(!pts.length){drawElevation();return} const b=pts[pts.length-1];c.fillStyle='#fff';c.beginPath();c.arc(...b,6,0,Math.PI*2);c.fill();
@@ -456,7 +506,6 @@ function drawElevation(){
  $('elevStats').textContent='Height '+end.y.toFixed(1)+' m · Range '+(hi-lo).toFixed(1)+' m · Grade '+grade;
 }
 $('resetRoute').onclick=()=>{path=[];lastPoint=null;tripBase=latest?latest.trip:null;routeDirty=true;$('trip').textContent='Trip: 0.00 km'};
-$('learnRefresh').onclick=async()=>{try{const a=await (await fetch(api('/map'))).json();$('learnSummary').textContent=`${a.nodes.length} sampled cells · ${a.faces.length} faces`}catch(e){$('learnSummary').textContent=String(e)}};
 function ingest(t){$('coachBanner').textContent=t.active?(t.mode||'Unknown')+' · '+(t.map||'Map unconfirmed'):t.state;
 $('learnDetail').textContent='';if(latest&&t.segment!==latest.segment)lastPoint=null;latest=t;$('coachStatus').textContent=(t.mode||'Legacy')+' · '+(t.state||'Recorded');$('coachDetail').textContent=(t.coach||'')+(t.boundary?' · '+t.boundary:'');if(tripBase===null)tripBase=t.trip;$('trip').textContent='Trip: '+Math.max(0,t.trip-tripBase).toFixed(2)+' km';if(!t.active){lastPoint=null;return}const p={x:t.x,y:t.y,z:t.z,speed:t.speed,time:t.timestamp};const dist=lastPoint?Math.hypot(p.x-lastPoint.x,p.z-lastPoint.z):Infinity;if(dist>=2){p.gap=!lastPoint||dist>Math.max(50,(p.time-lastPoint.time)*Math.max(p.speed,lastPoint.speed)/3.6*3);p.dist=(path.length?path[path.length-1].dist:0)+(p.gap?0:dist);path.push(p);lastPoint=p;routeDirty=true}}
 stream.onmessage=e=>{count++;if(!replay){const t=JSON.parse(e.data);if(t.game!==game()){$('game').value=t.game;$('game').onchange()}ingest(t)}};
@@ -477,8 +526,24 @@ $('play').onclick=()=>{if(!frames.length)return;if(playing){pause();return}if(cu
 $('playSpeed').onchange=()=>{playClock=performance.now();if(frames.length)playStart=frames[cursor].timestamp};
 setInterval(()=>{if(!playing||!replay)return;const target=playStart+(performance.now()-playClock)/1000*Number($('playSpeed').value);while(cursor+1<frames.length&&frames[cursor+1].timestamp<=target)ingest(frames[++cursor]);syncSeek();if(cursor===frames.length-1)pause()},25);
 
-const workspace=document.querySelector('.workspace');
-function setView(view){workspace.dataset.view=view;document.querySelectorAll('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));if(view==='history')refreshSessions();if(view==='learning')$('learnRefresh').click();routeDirty=true}
+function setView(view){
+ const wasWorld=isWorldView();
+ workspace.dataset.view=view;
+ document.querySelectorAll('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ if(view==='history')refreshSessions();
+ if(view==='world'){
+  if(!wasWorld){
+   driveMode3D=mode3D;
+   mode3D=true;
+   $('worldStats').textContent='Loading map…';
+  }
+  loadWorld();
+ }else if(wasWorld){
+  mode3D=driveMode3D;
+ }
+ $('routeTitle').textContent=isWorldView()?'World map':'Driving route';
+ routeDirty=true;
+}
 document.querySelectorAll('button[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fullscreen').textContent='Unavailable'}};
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
@@ -549,24 +614,28 @@ $('deleteSession').onclick=async()=>{
 };
 renderRecord();
 
-for (const [mapGame, id] of [['FH5', 'fh5Map'], ['FH4', 'fh4Map']]) {
- const selector = $(id), initialMap = selector.value;
- selector.onchange = async () => {
-  selector.disabled = true;
-  try {
-   const params = new URLSearchParams({game: mapGame, map: selector.value});
-   const response = await fetch('/select-map?' + params, {
-    method: 'POST', headers: {'X-Map-Selection': '1'}
-   });
-   if (!response.ok) throw Error('Could not switch ' + mapGame + ' map');
-   location.assign('/?game=' + mapGame);
-  } catch (error) {
-   selector.value = initialMap;
-   selector.disabled = false;
-   $('routeHint').textContent = error.message;
-  }
- };
+const mapSelect = $('mapSelect');
+const selectedMaps = {{SELECTED_MAPS}};
+function renderMapOptions(){
+ const g = game();
+ mapSelect.replaceChildren(new Option('Unconfirmed', ''),
+  ...Object.keys(eventCatalog[g]).map(name => new Option(name, name)));
+ mapSelect.value = selectedMaps[g];
 }
+mapSelect.onchange = async () => {
+ const g = game(), name = mapSelect.value;
+ mapSelect.disabled = true;
+ try {
+  await post('/select-map', {game:g, map:name});
+  selectedMaps[g] = name;
+  if(game() === g)location.assign('/?game=' + g);
+ } catch (error) {
+  if(game() === g)renderMapOptions();
+  $('routeHint').textContent = error.message;
+ } finally {
+  mapSelect.disabled = false;
+ }
+};
 refreshSessions();drawG(0,0);requestAnimationFrame(update);
 </script></body></html>'''
 
@@ -726,15 +795,14 @@ class Handler(BaseHTTPRequestHandler):
             '{{GAME_OPTIONS}}', game_options
         ).replace('{{EVENT_NAMES}}', json.dumps(EVENT_NAMES))
         with condition:
-            for map_game, names in MAPS.items():
-                selected_map = active_maps[map_game]
-                unknown = '<option value="">Unconfirmed</option>'
-                map_options = unknown + ''.join(
-                    f'<option{" selected" if name == selected_map else ""}>{name}</option>'
-                    for name in names
-                )
-                page = page.replace('{{' + map_game + '_MAP_OPTIONS}}', map_options)
-            page = page.replace('{{RECORD_STATES}}', json.dumps(recording))
+            selected_map = active_maps[game]
+            map_options = '<option value="">Unconfirmed</option>' + ''.join(
+                f'<option{" selected" if name == selected_map else ""}>{name}</option>'
+                for name in MAPS[game]
+            )
+            page = page.replace('{{MAP_OPTIONS}}', map_options).replace(
+                '{{SELECTED_MAPS}}', json.dumps(active_maps)
+            ).replace('{{RECORD_STATES}}', json.dumps(recording))
         body = page.encode('utf-8')
         self.send_response(200)
         self.send_header('Content-Type', 'text/html; charset=utf-8')

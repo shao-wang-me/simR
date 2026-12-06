@@ -127,11 +127,11 @@ class TelemetryTests(unittest.TestCase):
 
 
 class HomePageTests(unittest.TestCase):
-    def render_home(self, wifi_ip):
+    def render_home(self, wifi_ip, path='/'):
         token = forza.GAME.set('FH5')
         self.addCleanup(forza.GAME.reset, token)
         handler = object.__new__(forza.Handler)
-        handler.path = '/'
+        handler.path = path
         handler.wfile = io.BytesIO()
         handler.send_response = Mock()
         handler.send_header = Mock()
@@ -155,12 +155,38 @@ class HomePageTests(unittest.TestCase):
         self.assertIn('Wi-Fi IPv4 unavailable', page)
         self.assertNotIn('0.0.0.0:5300', page)
 
-    def test_shows_both_map_selectors_and_active_maps(self):
+    def test_world_tab_replaces_the_learning_tab_and_extra_map_button(self):
+        markup = self.render_home(None).split('<script>', 1)[0]
+        self.assertIn('<button data-view="world">World</button>', markup)
+        self.assertIn('id="worldStats"', markup)
+        self.assertNotIn('data-view="learning"', markup)
+        self.assertNotIn('id="world">World map', markup)
+
+    def test_header_groups_primary_views_separately_from_controls(self):
+        page = self.render_home(None)
+        nav = page.split('<nav class="nav" aria-label="Views">', 1)[1].split('</nav>', 1)[0]
+        tabs = nav.split('<div class="view-tabs">', 1)[1].split('</div>', 1)[0]
+        for name in ('drive', 'history', 'world'):
+            self.assertIn(f'data-view="{name}"', tabs)
+        self.assertNotIn('id="game"', nav)
+        tools = page.split('<div class="header-tools">', 1)[1]
+        selection, actions = tools.split('<div class="header-actions">', 1)
+        self.assertIn('id="game"', selection)
+        self.assertIn('id="mapSelect"', selection)
+        self.assertTrue(actions.startswith('<button id="record"'))
+
+    def test_shows_only_the_selected_games_maps(self):
         with patch.object(forza, 'active_maps', {'FH5': 'Hot Wheels', 'FH4': 'LEGO Valley'}):
-            page = self.render_home('192.168.20.11')
-        for name in ('Hot Wheels', 'LEGO Valley'):
-            self.assertIn(f'<option selected>{name}</option>', page)
-        self.assertIn('<option>Fortune Island</option>', page)
+            fh5_page = self.render_home('192.168.20.11')
+            fh4_page = self.render_home('192.168.20.11', '/?game=FH4')
+        for page, current, other in (
+            (fh5_page, 'Hot Wheels', 'LEGO Valley'),
+            (fh4_page, 'LEGO Valley', 'Hot Wheels'),
+        ):
+            markup = page.split('<script>', 1)[0]
+            self.assertEqual(markup.count('id="mapSelect"'), 1)
+            self.assertIn(f'<option selected>{current}</option>', markup)
+            self.assertNotIn(f'>{other}</option>', markup)
 
 class MapSwitchTests(unittest.TestCase):
     def test_web_switch_only_confirms_selected_game(self):
